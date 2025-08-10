@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicidad Digital - Especialistas en Media ADJ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2A5B84;  /* Azul corporativo */
+            --secondary: #F7931E; /* Naranja acento */
+            --light: #F5F7FA;
+            --dark: #2D3748;
+            --gray: #718096;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 50px;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.ibb.co/pGtNDgn/ADJlogo.jpg') no-repeat center center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(247, 147, 30, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #E07C0C;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(247, 147, 30, 0.4);
+        }
+        
+        /* Services */
+        .services {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+        
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-card h3 i {
+            margin-right: 12px;
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+        
+        .service-card p {
+            margin-bottom: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .service-card strong {
+            color: var(--dark);
+        }
+        
+        /* Media ADJ Section */
+        .media-adj {
+            background-color: var(--light);
+            padding: 100px 0;
+        }
+        
+        .media-adj-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .media-adj-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .media-adj-text h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+        }
+        
+        .media-adj-text p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .media-adj-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .media-adj-img img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .media-adj-steps {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background-color: var(--secondary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+        
+        .step-content h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+        
+        .step-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://i.ibb.co/pGtNDgn/ADJlogo.jpg') no-repeat center center/cover;
+            color: white;
+            padding: 80px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        footer .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 30px;
+        }
+        
+                .footer-links {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card {
+                padding: 30px;
+            }
+            
+            .media-adj-content {
+                flex-direction: column;
+            }
+            
+            .nav-link {
+                margin-left: 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav {
+                margin-top: 15px;
+            }
+            
+            .nav-link {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <!-- Logo -->
+            <img src="https://i.ibb.co/Mk8Fzb0Z/ADJgroup2.jpg" alt="Publicidad Digital" class="logo">
+            <nav>
+                <a href="#servicios" class="nav-link">Nuestros Servicios</a>
+                <a href="#media-adj" class="nav-link">Media ADJ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Publicidad Digital que Genera Resultados</h1>
+            <p>Campañas en Google Ads, Facebook Ads y LinkedIn Ads optimizadas para maximizar tu retorno de inversión y alcanzar a tu audiencia ideal.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+                <p>Soluciones de publicidad digital adaptadas a tus necesidades específicas</p>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fab fa-google"></i> Google Ads</h3>
+                <p>Creamos y optimizamos campañas en Google Ads para que aparezcas cuando tu público objetivo está buscando lo que ofreces.</p>
+                <p><strong>Nuestro enfoque:</strong> Investigamos tus palabras clave ideales, creamos anuncios persuasivos y optimizamos continuamente para maximizar tu ROI. Trabajamos con campañas de búsqueda, display, shopping y YouTube.</p>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fab fa-facebook-f"></i> Facebook & Instagram Ads</h3>
+                <p>Llegamos a tu audiencia ideal en las redes sociales con mensajes altamente segmentados.</p>
+                <p><strong>Nuestro método:</strong> Analizamos a tu público objetivo, creamos creativos impactantes y probamos diferentes enfoques para encontrar la combinación perfecta que genere conversiones a menor costo.</p>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fab fa-linkedin-in"></i> LinkedIn Ads</h3>
+                <p>Soluciones B2B efectivas para generar leads de calidad entre profesionales.</p>
+                <p><strong>Cómo lo hacemos:</strong> Segmentamos por industria, cargo, tamaño de empresa y otros criterios profesionales. Creamos mensajes que resuenan con tomadores de decisiones y configuramos estrategias de remarketing para nutrir leads.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media ADJ Section -->
+    <section class="media-adj" id="media-adj">
+        <div class="container">
+            <div class="media-adj-content">
+                <div class="media-adj-text">
+                    <h2>Publicidad en Media ADJ</h2>
+                    <p>Especialistas en estrategias de publicidad digital en plataformas de Media ADJ, combinando tecnología avanzada con enfoques creativos para maximizar tus resultados.</p>
+                    <p>Nuestro equipo conoce a profundidad los algoritmos y mejores prácticas para destacar en Media ADJ, asegurando que tu inversión publicitaria genere el máximo impacto.</p>
+                </div>
+                
+                <div class="media-adj-img">
+                    <img src="https://i.ibb.co/QFgf05dp/ADJportada.jpg" alt="Media ADJ">
+                </div>
+                
+                <div class="media-adj-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Análisis de Mercado</h3>
+                            <p>Estudiamos a tu competencia y audiencia para identificar oportunidades únicas en Media ADJ.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Configuración Técnica</h3>
+                            <p>Implementamos las configuraciones avanzadas que Media ADJ ofrece para segmentar con precisión.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Optimización Continua</h3>
+                            <p>Ajustamos diariamente las campañas basados en datos de rendimiento en Media ADJ.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Reportes Transparentes</h3>
+                            <p>Te mostramos exactamente cómo se desempeñan tus campañas con métricas claras.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <img src="https://i.ibb.co/QFgf05dp/ADJportada.jpg" alt="ADJurs Group" class="footer-logo">
+            <div class="footer-links">
+                <a href="#servicios">Nuestros Servicios</a>
+                <a href="#media-adj">Media ADJ</a>
+            </div>
+            <p class="copyright">© 2025 Publicidad Digital. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
